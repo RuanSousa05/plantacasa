@@ -73,8 +73,8 @@ B(-8,19,-.2,-.11,-8,15,M('#8d9a72',1));
 
 /* rodapés e móveis comuns */
 const rug=(a,b,e,f,m)=>B(a,b,.001,.015,e,f,m);
-function chair(x,z,dz,m){for(const i of[-.18,.18])for(const k of[-.18,.18])Cy(x+i,.22,z+k,.018,.44,dark);
- B(x-.23,x+.23,.43,.5,z-.23,z+.23,m,true);B(x-.23,x+.23,.5,.92,z+dz*.19,z+dz*.25,m)}
+function chair(x,z,dz,m,dx){for(const i of[-.18,.18])for(const k of[-.18,.18])Cy(x+i,.22,z+k,.018,.44,dark);
+ B(x-.23,x+.23,.43,.5,z-.23,z+.23,m,true);dx?B(x+dx*.19,x+dx*.25,.5,.92,z-.23,z+.23,m):B(x-.23,x+.23,.5,.92,z+dz*.19,z+dz*.25,m)}
 function plant(x,z){Cy(x,.18,z,.12,.36,terra,.17);for(let i=0;i<22;i++){const o=Sp(x+(Math.random()-.5)*.32,.5+Math.random()*.55,z+(Math.random()-.5)*.32,.09,leaf);o.scale.y=.45;o.rotation.z=Math.random()*2-1}}
 function lamp(x,y,z){Cy(x,y+.02,z,.08,.03,brass);Cy(x,y+.17,z,.012,.3,brass);Cy(x,y+.38,z,.15,.2,shade,.09)}
 function books(a,b,y,z,d){for(let x=a;x<b;x+=.045){B(x,x+.035,y,y+.17+Math.random()*.1,z,z+d,[terra,sage,linen,dark,greige][Math.random()*5|0])}}
@@ -91,16 +91,31 @@ for(const[x,m]of[[1.5,terra],[2.3,linen],[3.08,sage]]){const o=B(x-.2,x+.2,.55,.
 Cy(2.3,.38,5.55,.42,.05,oak);Cy(2.3,.18,5.55,.04,.36,dark);Cy(2.3,.02,5.55,.22,.03,dark);books(2.15,2.3,.41,5.45,.2);Cy(2.5,.47,5.65,.05,.13,white);
 plant(.5,6.9);plant(3.85,6.85);art(1.7,2.9,1.35,2.15,7.18,7.2,sage);
 /* jantar */
-Cy(5.75,.75,5.75,.6,.05,oak);Cy(5.75,.37,5.75,.07,.74,dark);Cy(5.75,.02,5.75,.3,.04,dark);solid.push([5.2,6.3,5.2,6.3]);
-chair(5.75,5,-1,linen);chair(5.75,6.5,1,linen);chair(4.95,5.75,1,linen);chair(6.55,5.75,1,linen);Cy(5.75,.87,5.75,.07,.18,terra,.04);
+B(4.2,5.1,.73,.78,4.85,6.45,oak,true);for(const x of[4.27,4.98])for(const z of[4.93,6.32])B(x,x+.05,0,.73,z,z+.05,dark);
+for(const z of[5.25,6.05]){chair(4.1,z,0,linen,-1);chair(5.2,z,0,linen,1)}
+chair(4.65,4.75,-1,linen);chair(4.65,6.55,1,linen);Cy(4.65,.87,5.65,.07,.18,terra,.04);
+/* balcão ao lado da geladeira */
+B(6.51,6.93,0,.86,5.5,7.21,sage,true);B(6.49,6.95,.86,.91,5.46,7.21,stone);
+/* cristaleira de vidro sobre o balcão */
+B(6.52,6.95,.91,2.35,7.19,7.21,oak);
+for(const y of[.91,2.32])B(6.52,6.95,y,y+.03,6.89,7.19,dark);
+for(const x of[6.52,6.935])B(x,x+.015,.94,2.32,6.89,6.905,dark);
+for(const x of[6.525,6.94])B(x,x+.005,.94,2.32,6.905,7.19,glass);
+B(6.535,6.935,.94,2.32,6.892,6.896,glass);B(6.71,6.72,1.75,1.95,6.87,6.89,brass);
+B(6.54,6.93,2.305,2.315,6.93,6.97,led);
+for(const y of[1.377,1.68,2.0])B(6.535,6.935,y,y+.008,6.9,7.19,glass);
+const cristal=M('#e8f6ff',.03,.2,{transparent:true,opacity:.55,depthWrite:false});
+for(const x of[6.6,6.73,6.86]){for(const y of[1.688,2.008]){Cy(x,y+.005,7.04,.032,.008,cristal);Cy(x,y+.055,7.04,.005,.1,cristal);Cy(x,y+.145,7.04,.022,.09,cristal,.04)}
+Cy(x,1.45,7.04,.035,.13,cristal,.042);Cy(x,1.02,7.04,.045,.16,cristal);Cy(x,1.14,7.04,.015,.08,cristal)}
+
 /* cozinha, na parede externa (espelhada) */
 const n0=solid.length,c0=S.children.length;
-B(6.5,7.2,0,1.85,3.91,4.56,steel,true);B(6.55,6.57,.8,1.5,4.56,4.59,dark);B(6.5,7.2,1.85,2.4,3.91,4.5,oak);
-B(7.22,10,0,.86,3.91,4.49,sage,true);B(7.2,10.02,.86,.9,3.91,4.53,stone);B(7.22,10,.9,1.5,3.91,3.92,stone);B(7.22,10,1.5,2.4,3.91,4.26,white);
-B(7.25,9.98,1.48,1.5,4.18,4.22,led);
+B(6.96,7.66,0,1.85,3.91,4.56,steel,true);B(7.01,7.03,.8,1.5,4.56,4.59,dark);
+B(7.68,10,0,.86,3.91,4.49,sage,true);B(7.66,10.02,.86,.9,3.91,4.53,stone);B(7.68,10,.9,1.5,3.91,3.92,stone);B(7.68,10,1.5,2.4,3.91,4.26,white);
+B(7.71,9.98,1.48,1.5,4.18,4.22,led);
 for(let x=7.75;x<10;x+=.555){B(x,x+.006,.05,.84,4.49,4.495,dark);B(x,x+.006,1.52,2.38,4.26,4.265,dark);B(x-.1,x-.07,.6,.78,4.49,4.52,brass)}
-B(7.5,8.15,.9,.912,3.96,4.46,black);for(const x of[7.66,7.98])for(const z of[4.08,4.34])Cy(x,.916,z,.09,.006,steel);
-B(7.5,8.15,1.5,1.65,3.92,4.4,steel);const K=new T.Group();K.position.z=11.12;K.scale.z=-1;S.children.slice(c0).forEach(o=>K.add(o));S.add(K);
+B(8.3,8.95,.9,.912,3.96,4.46,black);for(const x of[8.46,8.78])for(const z of[4.08,4.34])Cy(x,.916,z,.09,.006,steel);
+B(8.3,8.95,1.5,1.65,3.92,4.4,steel);const K=new T.Group();K.position.z=11.12;K.scale.z=-1;S.children.slice(c0).forEach(o=>K.add(o));S.add(K);
 for(let i=n0;i<solid.length;i++){const[a,b,e,f]=solid[i];solid[i]=[a,b,11.12-f,11.12-e]}
 /* bancada em L com a pia embaixo da janela */
 B(10,10.27,0,.86,6.63,7.21,sage,true);B(10,10.27,.86,.9,6.59,7.21,stone);
@@ -109,7 +124,7 @@ for(let z=5.55;z<6.7;z+=.555){B(10.265,10.27,.05,.84,z,z+.006,dark);B(10.24,10.2
 B(10.35,10.75,.9,.906,5.72,6.36,steel);B(10.39,10.71,.906,.909,5.76,6.32,dark);
 Cy(10.8,1.04,6.04,.018,.28,steel);B(10.58,10.8,1.16,1.19,6.02,6.06,steel);
 function pendant(x,y,z,r){Cy(x,(3+y)/2,z,.005,3-y,dark);Cy(x,y,z,r,r*.8,dark,r*.35);Sp(x,y-r*.3,z,r*.28,led)}
-pendant(5.75,1.75,5.75,.24);
+pendant(4.65,1.75,5.65,.24);
 
 /* escritório */
 B(.13,3.13,.72,.77,.13,.75,oak);solid.push([.13,3.13,.13,.75]);for(const x of[.13,1.6,3.08])B(x,x+.05,0,.72,.15,.72,dark);
@@ -152,7 +167,7 @@ const spot=(x,z)=>{Cy(x,2.99,z,.07,.012,white,.07,ceil);Cy(x,2.982,z,.045,.008,l
 [[1.2,4.6],[3.4,4.6],[1.2,6.5],[3.4,6.5],[7.8,6.3],[9.4,6.3],[10.2,6],[4.35,3.27],[3.93,.6],[3.93,2],[5.49,.6],[5.49,2],[1,1],[2.3,1],[9.9,1],[9.9,2.8]].forEach(p=>spot(...p));
 
 /* luzes: um grupo fixo de pontos vai para as lâmpadas mais próximas */
-const L=[[2.3,2.5,5.2,.8],[2.3,.6,4.3,.35],[5.75,1.6,5.75,.8],[9.6,2.4,5.8,.6],[8.6,1.35,6.7,.5],[10,2.6,5.8,.5],[4.35,2.7,3.3,.5],[1.6,2.6,1.4,.7],[1.45,.9,3.4,.5],
+const L=[[2.3,2.5,5.2,.8],[2.3,.6,4.3,.35],[4.65,1.6,5.65,.8],[9.6,2.4,5.8,.6],[8.6,1.35,6.7,.5],[10,2.6,5.8,.5],[4.35,2.7,3.3,.5],[1.6,2.6,1.4,.7],[1.45,.9,3.4,.5],
  [7.45,.9,3.4,.55],[9.75,.9,3.4,.55],[6.65,1.4,.95,.4],[9.8,2.6,1.9,.25],[3.93,2.6,1.3,.65],[5.49,2.6,1.3,.65]];
 const pool=[...Array(9)].map(()=>{const p=new T.PointLight(0xffbd7a,0,4.6,1.6);S.add(p);return p});
 const hemi=new T.HemisphereLight(0xfff4e6,0x8a7660,.5);S.add(hemi);
